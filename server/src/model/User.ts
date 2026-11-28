@@ -8,6 +8,11 @@ export interface IUser {
   passwordHash: string;
   role: Role;
   isEmailVerified: boolean;
+  emailVerificationTokenHash?: string;
+  emailVerificationExpires?: Date;
+  passwordResetTokenHash?: string;
+  passwordResetExpires?: Date;
+  passwordChangedAt?: Date;
 }
 
 const userSchema = new Schema<IUser>(
@@ -23,6 +28,11 @@ const userSchema = new Schema<IUser>(
     passwordHash: { type: String, required: true, select: false },
     role: { type: String, enum: ["user", "admin"], default: "user" },
     isEmailVerified: { type: Boolean, default: false },
+    emailVerificationTokenHash: { type: String, select: false, index: true },
+    emailVerificationExpires: { type: Date, select: false },
+    passwordResetTokenHash: { type: String, select: false, index: true },
+    passwordResetExpires: { type: Date, select: false },
+    passwordChangedAt: { type: Date },
   },
   { timestamps: true },
 );
