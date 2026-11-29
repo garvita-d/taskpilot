@@ -5,6 +5,7 @@ import cookieParser from "cookie-parser";
 import { env } from "./config/env";
 import authRoutes from "./routes/auth.routes";
 import { errorHandler } from "./middleware/error";
+import adminRoutes from "./routes/admin.routes";
 
 const app = express();
 
@@ -15,7 +16,8 @@ app.use(cookieParser());
 
 app.get("/health", (_req, res) => res.json({ status: "ok" }));
 app.use("/api/auth", authRoutes);
-
-app.use(errorHandler); // must be LAST
+app.use("/api/auth", authRoutes);
+app.use("/api/admin", adminRoutes);
+app.use(errorHandler); 
 
 export default app;
