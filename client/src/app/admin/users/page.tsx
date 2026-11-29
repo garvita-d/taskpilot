@@ -211,4 +211,3 @@ export default function AdminUsersPage() {
     </>
   );
 }
-cd ~/taskpilot
