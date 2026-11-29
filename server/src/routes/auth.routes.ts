@@ -11,6 +11,7 @@ import {
 } from "../controllers/auth.controller";
 import { requireAuth } from "../middleware/auth";
 import { authLimiter, emailLimiter } from "../middleware/rateLimit";
+import { requireVerified } from "../middleware/roles";
 
 const router = Router();
 
@@ -28,5 +29,8 @@ router.post(
 );
 router.post("/forgot-password", emailLimiter, forgotPassword);
 router.post("/reset-password", authLimiter, resetPassword);
+router.get("/verified-only", requireAuth, requireVerified, (_req, res) =>
+  res.json({ ok: true }),
+);
 
 export default router;
