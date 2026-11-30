@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { z } from "zod";
-import { User } from "../model/User";
+import { User, Plan } from "../model/User";
 import { AppError } from "../utils/AppError";
 import { env } from "../config/env";
 import { AuthRequest } from "../middleware/auth";
@@ -111,6 +111,7 @@ export async function me(req: AuthRequest, res: Response) {
       email: user.email,
       role: user.role,
       isEmailVerified: user.isEmailVerified,
+      plan: user.plan,
     },
   });
 }
