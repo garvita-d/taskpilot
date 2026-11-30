@@ -5,6 +5,7 @@ import { Navbar } from "@/components/Navbar";
 import { useAuth } from "@/context/AuthContext";
 import { useRequireAuth } from "@/hooks/useRequireAuth";
 import { api } from "@/lib/api";
+import { ProjectsPanel } from "@/components/ProjectsPanel";
 
 export default function DashboardPage() {
   const { user, ready } = useRequireAuth();
@@ -52,7 +53,9 @@ export default function DashboardPage() {
         <div className="rounded-md border bg-white p-4 text-sm">
           <p>Email: {user.email}</p>
           <p>Role: {user.role}</p>
+          <p>Plan: {user.plan}</p>
         </div>
+        <ProjectsPanel />
       </main>
     </>
   );
