@@ -1,12 +1,13 @@
 import { Schema, model } from "mongoose";
 
 export type Role = "user" | "admin";
-
+export type Plan = "free" | "pro";
 export interface IUser {
   name: string;
   email: string;
   passwordHash: string;
   role: Role;
+  plan: Plan;
   isEmailVerified: boolean;
   emailVerificationTokenHash?: string;
   emailVerificationExpires?: Date;
@@ -27,6 +28,7 @@ const userSchema = new Schema<IUser>(
     },
     passwordHash: { type: String, required: true, select: false },
     role: { type: String, enum: ["user", "admin"], default: "user" },
+    plan: { type: String, enum: ["free", "pro"], default: "free" },
     isEmailVerified: { type: Boolean, default: false },
     emailVerificationTokenHash: { type: String, select: false, index: true },
     emailVerificationExpires: { type: Date, select: false },

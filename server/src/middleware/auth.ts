@@ -2,10 +2,10 @@ import { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
 import { env } from "../config/env";
 import { AppError } from "../utils/AppError";
-import { Role, User } from "../model/User";
+import { Plan, Role, User } from "../model/User";
 
 export interface AuthRequest extends Request {
-  user?: { id: string; role: Role; isEmailVerified: boolean };
+  user?: { id: string; role: Role; isEmailVerified: boolean; plan: Plan };
 }
 
 export async function requireAuth(
@@ -24,7 +24,7 @@ export async function requireAuth(
   }
 
   const user = await User.findById(payload.sub).select(
-    "role passwordChangedAt isEmailVerified",
+    "role passwordChangedAt isEmailVerified plan",
   );
   if (!user) throw new AppError(401, "User no longer exists");
 
@@ -36,6 +36,11 @@ export async function requireAuth(
   }
 
   // Use the role from the DB, not the token, so role changes apply immediately.
-  req.user = { id: user.id, role: user.role, isEmailVerified: user.isEmailVerified };
+  req.user = {
+    id: user.id,
+    role: user.role,
+    isEmailVerified: user.isEmailVerified,
+    plan: user.plan,
+  };
   next();
 }
